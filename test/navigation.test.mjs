@@ -72,6 +72,13 @@ test('real navigation callbacks retain paths and history with the single-op disp
     assert.deepEqual(path(op.extra[0]), []);
   }
   click('comp-container', '☰');
+  assert.equal(quickShown(), true);
+  const backdrop = clickable(comp_container(new_reel(store), schema.docs, onControl))
+    .filter(x => x.owner === 'comp-modal').at(-1);
+  assert.ok(backdrop, 'Missing quick-jump backdrop');
+  backdrop.listener(event__GT_edn({ type: 'click' }), dispatch);
+  assert.equal(quickShown(), false);
+  click('comp-container', '☰');
   click('comp-nav-tree', 'Guide');
   assert.deepEqual(path(field(state(), 'selected')), ['guide']);
   const navOp = ops.at(-1);

@@ -53,7 +53,13 @@
                 cursor $ decode-map-as
                   match (get states :cursor)
                     (:some value)
-                      or value $ []
+                      match (nil->option value)
+                        (:none) ([])
+                        (:some v)
+                          match v
+                            (Bool b)
+                              if b v $ []
+                            _ v
                     (:none) ([])
                   List respo.schema/CoordKey
                 state $ match (get states :data)
@@ -66,7 +72,7 @@
                     docs-workflow.schema/State :selected ([] :guide) :history $ []
                 selected $ :selected state
                 history $ :history state
-                quick-modal $ use-modal (>> states :quick)
+                quick-modal $ use-modal-with (>> states :quick)
                   {} (:title "|Quick jump")
                     :card-style $ {} (:max-width |18vw) (:height |90vh) (:max-height |90vh) (:margin-left |0px)
                     :backdrop-style $ {} $ :background-color
@@ -81,6 +87,9 @@
                               -> Unit
                             d! $ docs-workflow.schema/Op :navigate cursor $ next-path state path
                             , &unit
+                  fn (modal-cursor modal-state)
+                    hint-fn $ Fn (List respo.schema/CoordKey) (Map Dynamic Dynamic) (-> docs-workflow.schema/Op)
+                    docs-workflow.schema/Op :states modal-cursor $ decode-map-as modal-state $ Map respo.schema/CoordKey docs-workflow.schema/StateValue
               div
                 {} $ :class-name $ str-spaced |calcit-tile css/preset css/fullscreen css/global css/row
                 div
@@ -109,7 +118,7 @@
                     d! $ docs-workflow.schema/Op :navigate cursor $ next-path state path
                     , &unit
                   let
-                      parent-path $ or (butlast selected) ([])
+                      parent-path $ butlast selected
                       entries $ find-entries docs parent-path
                     div
                       {} $ :class-name css/expand
@@ -536,7 +545,7 @@
             |remarkable/dist/cjs/linkify.js :refer $ linkify
             |highlight.js :default hljs
             |cirru-color :as color
-            respo-alerts.core :refer $ use-modal ModalActions
+            respo-alerts.core :refer $ use-modal-with ModalActions
             respo.css :refer $ defstyle
             respo-ui.css :as css
             respo.comp.global-keydown :refer $ comp-global-keydown
@@ -612,7 +621,7 @@
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (nil? build-errors)
+            if (js-nullish? build-errors)
               do (remove-watch! *reel :changes) (clear-cache!)
                 add-watch! *reel :changes $ fn (reel prev) (render-app!)
                 reset! *reel $ typed/refresh updater @*reel schema/store
