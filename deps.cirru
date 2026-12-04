@@ -1,7 +1,7 @@
 
-{} (:calcit-version |0.53.0)
-  :version |0.1.5
-  :dependencies $ {} (|Respo/alerts.calcit |0.14.17)
+{} (:calcit-version |0.58.2)
+  :version |0.1.6
+  :dependencies $ {} (|Respo/alerts.calcit |0.14.18)
     |Respo/reel.calcit |0.11.16
     |Respo/respo-markdown.calcit |0.9.14
     |Respo/respo-router.calcit |0.12.23
