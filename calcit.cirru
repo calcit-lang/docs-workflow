@@ -423,12 +423,12 @@
             let
                 highlighter $ js-cast hljs 'docs-workflow.schema/HighlightJsHost
                 m $ js-cast
-                  new Remarkable $ js-object (:html true) (:breaks true)
+                  calcit.js/new Remarkable $ js-object (:html true) (:breaks true)
                     :highlight $ fn (code lang)
                       hint-fn $ Fn String String (-> String) (:features :js-ffi)
                       if (= lang |cirru)
                         contract/expect-string "|Cirru highlight" $ color/generate code
-                        .-value $ .highlight-auto highlighter code $ js-array lang
+                        .-value $ .highlight-auto highlighter code $ calcit.js/js-array lang
                   , 'docs-workflow.schema/RemarkableHost
               .use m $ contract/expect-function "|Remarkable linkify plugin" linkify
               , m
@@ -592,7 +592,7 @@
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! () (config/register-languages!)
             println "|Running mode:" $ if config/dev? |dev |release
-            if config/dev? $ load-console-formatter!
+            if config/dev? $ calcit.js/load-console-formatter!
             render-app!
             add-watch! *reel :changes $ fn (reel prev) (render-app!)
             listen-devtools-toggle! |k $ fn () $ on-control! (typed/Control :toggle)

@@ -6,7 +6,7 @@ Demo：http://repo.calcit-lang.org/docs-workflow/
 
 ## 使用者需要注意
 
-**0.1.6 候选**使用 Calcit / `@calcit/procs` 0.60.1。使用 Node.js 24 和 Yarn 4.18.0 重新安装完整依赖图并生成 JS，保留 Caps strict。文档导航和页面状态合同保持，快速跳转弹窗使用类型化状态入口。
+**0.1.7 候选**使用 Calcit / `@calcit/procs` 0.61.0。使用 Node.js 24 和 Yarn 4.18.0 重新安装完整依赖图并生成 JS，保留 Caps strict。文档导航和页面状态合同保持，快速跳转弹窗使用类型化状态入口。
 
 - Alerts 0.14.18、Reel 0.11.16、Markdown 0.9.14、Router 0.12.23。
 - UI 0.16.11、Respo 0.20.5、JS FFI 0.2.31。
