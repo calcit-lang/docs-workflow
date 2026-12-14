@@ -1,9 +1,9 @@
 {
-  "version": "0.1.7",
+  "version": "0.1.9",
   "name": "@calcit/docs-workflow",
   "packageManager": "yarn@4.18.0",
   "dependencies": {
-    "@calcit/procs": "0.62.0-rc.1"
+    "@calcit/procs": "0.62.0"
   },
   "devDependencies": {
     "bottom-tip": "^0.1.5",

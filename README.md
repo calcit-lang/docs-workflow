@@ -6,10 +6,10 @@ Demo：http://repo.calcit-lang.org/docs-workflow/
 
 ## 使用者需要注意
 
-**0.1.7 候选**使用 Calcit / `@calcit/procs` 0.61.0。使用 Node.js 24 和 Yarn 4.18.0 重新安装完整依赖图并生成 JS，保留 Caps strict。文档导航和页面状态合同保持，快速跳转弹窗使用类型化状态入口。
+**0.1.9** 使用 Calcit / `@calcit/procs` 0.62.0。使用 Node.js 24 和 Yarn 4.18.0 重新安装完整依赖图并生成 JS，保留 Caps strict。文档导航和页面状态合同保持，快速跳转弹窗使用类型化状态入口。
 
-- Alerts 0.14.21、Reel 0.11.20、Markdown 0.9.17、Router 0.12.24。
-- UI 0.16.12、Respo 0.20.7、JS FFI 0.2.34。
+- Alerts 0.14.23、Reel 0.11.22、Markdown 0.9.19、Router 0.12.30。
+- UI 0.16.16、Respo 0.20.14、JS FFI 0.2.45。
 
 升级到 0.1.0 时，调用方给 `comp-container` 增加第三个参数 `on-control!`。文档导航使用具名 `Op`，Reel 面板使用 `reel.typed/Control`，调用方分别接入业务历史与调试控制。
 
