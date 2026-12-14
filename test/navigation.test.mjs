@@ -7,25 +7,29 @@ import { updater } from '../js-out/docs-workflow.updater.mjs';
 import { new_reel } from '../js-out/reel.typed.mjs';
 import { event__GT_edn } from '../js-out/respo.util.format.mjs';
 
-const tag = c.newTag;
-const field = (value, name) => c._$n_struct_$o_get(value, tag(name));
-const some = value => value.tag.value === 'some' ? value.extra[0] : null;
-const path = value => value.toArray().map(x => x.value);
+const tag = name => Symbol.for(`:${name}`);
+const tagName = sym => typeof sym === 'symbol' ? Symbol.keyFor(sym).slice(1) : sym.value;
+const field = (value, name) => value[name];
+const toArr = value => Array.isArray(value) ? value : value.toArray();
+const some = value => value?.tag === 'some' ? value.fields[0] : null;
+const path = value => toArr(value).map(tagName);
+const enumTag = value => typeof value.tag === 'string' ? value.tag : value.tag.value;
+const enumFields = value => value.fields ?? value.extra;
 
 // Inspect the actual rendered component tree, not a replacement selection callback.
 function clickable(root, eventName = 'click') {
   const found = [];
   function visit(component) {
-    const name = field(component, 'name').value;
+    const name = tagName(field(component, 'name'));
     return render(some(field(component, 'tree')), name);
   }
   function render(node, owner) {
     if (node === null) return '';
-    if (node.tag.value === 'component') return visit(node.extra[0]);
-    const element = node.extra[0];
-    const attrs = field(element, 'attrs').toArray();
-    let text = attrs.find(pair => pair.toArray()[0].value === 'inner-text')?.toArray()[1] ?? '';
-    for (const pair of field(element, 'children').toArray()) {
+    if (enumTag(node) === 'component') return visit(enumFields(node)[0]);
+    const element = enumFields(node)[0];
+    const attrs = toArr(field(element, 'attrs'));
+    let text = attrs.find(pair => tagName(toArr(pair)[0]) === 'inner-text')?.[1] ?? '';
+    for (const pair of toArr(field(element, 'children'))) {
       text += render(some(field(pair, 'node')), owner);
     }
     const listener = some(c.get(field(element, 'event'), tag(eventName)));
@@ -62,32 +66,32 @@ test('real navigation callbacks retain paths and history with the single-op disp
   assert.deepEqual(path(field(state(), 'selected')), ['design']);
   click('comp-history-menu', 'Overview');
   assert.deepEqual(path(field(state(), 'selected')), ['design', 'overview']);
-  assert.deepEqual(field(state(), 'history').toArray().map(path), [['design', 'overview'], ['design']]);
+  assert.deepEqual(toArr(field(state(), 'history')).map(path), [['design', 'overview'], ['design']]);
   // The four selection closures emit one nominal navigation operation.
   assert.equal(ops.length, 4);
   for (const op of ops) {
-    assert.equal(op.tag.value, 'navigate');
-    assert.equal(c.option_$o_unwrap(c.enum_definition(op)), schema.Op);
-    assert.equal(op.extra.length, 2);
-    assert.deepEqual(path(op.extra[0]), []);
+    assert.equal(enumTag(op), 'navigate');
+    assert.equal(op.__enum, 'docs-workflow.schema/Op');
+    assert.equal(enumFields(op).length, 2);
+    assert.deepEqual(path(enumFields(op)[0]), []);
   }
   click('comp-container', '☰');
   assert.equal(quickShown(), true);
   const backdrop = clickable(comp_container(new_reel(store), schema.docs, onControl))
     .filter(x => x.owner === 'comp-modal').at(-1);
   assert.ok(backdrop, 'Missing quick-jump backdrop');
-  backdrop.listener(event__GT_edn({ type: 'click' }), dispatch);
+  backdrop.listener(event__GT_edn(new Event('click')), dispatch);
   assert.equal(quickShown(), false);
   click('comp-container', '☰');
   click('comp-nav-tree', 'Guide');
   assert.deepEqual(path(field(state(), 'selected')), ['guide']);
   const navOp = ops.at(-1);
-  assert.equal(navOp.tag.value, 'navigate');
-  assert.equal(c.option_$o_unwrap(c.enum_definition(navOp)), schema.Op);
-  assert.equal(navOp.extra.length, 2);
-  assert.deepEqual(path(navOp.extra[0]), []);
-  assert.deepEqual(path(field(navOp.extra[1], 'selected')), ['guide']);
-  assert.deepEqual(field(navOp.extra[1], 'history').toArray().map(path), [
+  assert.equal(enumTag(navOp), 'navigate');
+  assert.equal(navOp.__enum, 'docs-workflow.schema/Op');
+  assert.equal(enumFields(navOp).length, 2);
+  assert.deepEqual(path(enumFields(navOp)[0]), []);
+  assert.deepEqual(path(field(enumFields(navOp)[1], 'selected')), ['guide']);
+  assert.deepEqual(toArr(field(enumFields(navOp)[1], 'history')).map(path), [
     ['guide'], ['design', 'overview'], ['design'],
   ]);
 

@@ -88,7 +88,7 @@
                             d! $ docs-workflow.schema/Op :navigate cursor $ next-path state path
                             , &unit
                   fn (modal-cursor modal-state)
-                    hint-fn $ Fn (List respo.schema/CoordKey) (Map Dynamic Dynamic) (-> docs-workflow.schema/Op)
+                    hint-fn $ Fn (List respo.schema/CoordKey) (Map respo.schema/CoordKey respo-alerts.schema/StateValue) (-> docs-workflow.schema/Op)
                     docs-workflow.schema/Op :states modal-cursor $ decode-map-as modal-state $ Map respo.schema/CoordKey docs-workflow.schema/StateValue
               div
                 {} $ :class-name $ str-spaced |calcit-tile css/preset css/fullscreen css/global css/row
@@ -625,8 +625,12 @@
               do (remove-watch! *reel :changes) (clear-cache!)
                 add-watch! *reel :changes $ fn (reel prev) (render-app!)
                 reset! *reel $ typed/refresh updater @*reel schema/store
-                hud! |ok~ |Ok
-              hud! |error build-errors
+                let
+                    hud-ok! $ js-cast hud! $ Fn String String (-> Unit)
+                  hud-ok! |ok~ |Ok
+              let
+                  hud-err! $ js-cast hud! $ Fn String (JsNullish JsObject) (-> Unit)
+                hud-err! |error build-errors
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
