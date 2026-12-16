@@ -53,13 +53,10 @@
                 cursor $ decode-map-as
                   match (get states :cursor)
                     (:some value)
-                      match (nil->option value)
-                        (:none) ([])
-                        (:some v)
-                          match v
-                            (Bool b)
-                              if b v $ []
-                            _ v
+                      match value
+                        (Bool b)
+                          if b value $ []
+                        _ value
                     (:none) ([])
                   List respo.schema/CoordKey
                 state $ match (get states :data)
@@ -727,7 +724,7 @@
           :schema $ quote $ List DocNode
         'load-doc $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro load-doc (filename)
-            read-file $ str |docs/ filename
+            quasiquote $ include-text $ ~ (str |docs/ filename)
           :examples $ []
           :schema $ quote $ Macro Syntax
             -> $ Expr String
