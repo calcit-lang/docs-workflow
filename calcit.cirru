@@ -24,7 +24,7 @@
                   keyed-element idx $ div
                     {} (:tab-index 0)
                       :on-click $ fn (e d!)
-                        hint-fn $ Fn respo.schema/RespoEvent
+                        fn-type $ Fn respo.schema/RespoEvent
                           Fn docs-workflow.schema/Op $ -> Unit
                           -> Unit
                         on-select
@@ -79,13 +79,13 @@
                         {} $ :class-name $ str-spaced ui/expand style-jump-modal
                         comp-nav-tree docs ([])
                           fn (path d!)
-                            hint-fn $ Fn (List Tag)
+                            fn-type $ Fn (List Tag)
                               Fn docs-workflow.schema/Op $ -> Unit
                               -> Unit
                             d! $ docs-workflow.schema/Op :navigate cursor $ next-path state path
                             , &unit
                   fn (modal-cursor modal-state)
-                    hint-fn $ Fn (List respo.schema/CoordKey) (Map respo.schema/CoordKey respo-alerts.schema/StateValue) (-> docs-workflow.schema/Op)
+                    fn-type $ Fn (List respo.schema/CoordKey) (Map respo.schema/CoordKey respo-alerts.schema/StateValue) (-> docs-workflow.schema/Op)
                     docs-workflow.schema/Op :states modal-cursor $ decode-map-as modal-state $ Map respo.schema/CoordKey docs-workflow.schema/StateValue
               div
                 {} $ :class-name $ str-spaced |calcit-tile css/preset css/fullscreen css/global css/row
@@ -101,7 +101,7 @@
                         {}
                           :style $ {}
                           :on-click $ fn (e d!)
-                            hint-fn $ Fn respo.schema/RespoEvent
+                            fn-type $ Fn respo.schema/RespoEvent
                               Fn docs-workflow.schema/Op $ -> Unit
                               -> Unit
                             .show quick-modal d!
@@ -109,7 +109,7 @@
                     a $ {} (:href |mdbook.html) (:inner-text |mdbook)
                       :style $ {} (:font-size |12px) (:font-family ui/font-fancy) (:opacity |0.3)
                   comp-parent-menu selected docs $ fn (path d!)
-                    hint-fn $ Fn (List Tag)
+                    fn-type $ Fn (List Tag)
                       Fn docs-workflow.schema/Op $ -> Unit
                       -> Unit
                     d! $ docs-workflow.schema/Op :navigate cursor $ next-path state path
@@ -122,7 +122,7 @@
                       comp-page-entries
                         .unwrap $ last selected
                         , parent-path entries $ fn (xs d!)
-                          hint-fn $ Fn (List Tag)
+                          fn-type $ Fn (List Tag)
                             Fn docs-workflow.schema/Op $ -> Unit
                             -> Unit
                           d! $ docs-workflow.schema/Op :navigate cursor $ next-path state xs
@@ -131,7 +131,7 @@
                     {} $ :style $ {} (:margin-top |20px)
                     <> |Histories style-title
                     comp-history-menu history docs $ fn (path d!)
-                      hint-fn $ Fn (List Tag)
+                      fn-type $ Fn (List Tag)
                         Fn docs-workflow.schema/Op $ -> Unit
                         -> Unit
                       d! $ docs-workflow.schema/Op :navigate cursor $ next-path state path
@@ -146,7 +146,7 @@
                             children $ :children target-value
                           if (empty? children) None $ Some $ comp-child-entries (:selected state) children
                             fn (xs d!)
-                              hint-fn $ Fn (List Tag)
+                              fn-type $ Fn (List Tag)
                                 Fn docs-workflow.schema/Op $ -> Unit
                                 -> Unit
                               d! $ docs-workflow.schema/Op :navigate cursor $ next-path state xs
@@ -157,7 +157,7 @@
                 comp-global-keydown
                   {} $ :disabled-commands $ #{} |p
                   fn (e d!)
-                    hint-fn $ Fn respo.schema/RespoEvent
+                    fn-type $ Fn respo.schema/RespoEvent
                       Fn docs-workflow.schema/Op (-> Unit) (:features :io :state)
                       -> Unit
                     let
@@ -219,7 +219,7 @@
                     {} (:tab-index 0)
                       :class-name $ str-spaced style-doc-entry style-history-entry
                       :on-click $ fn (e d!)
-                        hint-fn $ Fn respo.schema/RespoEvent
+                        fn-type $ Fn respo.schema/RespoEvent
                           Fn docs-workflow.schema/Op $ -> Unit
                           -> Unit
                         on-select path d!
@@ -244,7 +244,7 @@
                       {} (:tab-index 0) (:class-name style-doc-entry)
                         :style $ {} (:padding "|0 8px") (:cursor |pointer)
                         :on-click $ fn (e d!)
-                          hint-fn $ Fn respo.schema/RespoEvent
+                          fn-type $ Fn respo.schema/RespoEvent
                             Fn docs-workflow.schema/Op $ -> Unit
                             -> Unit
                           on-select
@@ -278,7 +278,7 @@
                     div
                       {} (:tab-index 0)
                         :on-click $ fn (e d!)
-                          hint-fn $ Fn respo.schema/RespoEvent
+                          fn-type $ Fn respo.schema/RespoEvent
                             Fn docs-workflow.schema/Op $ -> Unit
                             -> Unit
                           on-select
@@ -317,7 +317,7 @@
                             :color $ hsl 0 0 40
                             :background-color $ hsl 180 90 94
                           :on-click $ fn (e d!)
-                            hint-fn $ Fn respo.schema/RespoEvent
+                            fn-type $ Fn respo.schema/RespoEvent
                               Fn docs-workflow.schema/Op $ -> Unit
                               -> Unit
                             on-select sub-path d!
@@ -393,7 +393,7 @@
               (:some p0)
                 match
                   find entries $ fn (entry)
-                    hint-fn $ Fn docs-workflow.schema/DocNode $ -> Bool
+                    fn-type $ Fn docs-workflow.schema/DocNode $ -> Bool
                     = p0 $ :key entry
                   (:some target)
                     if
@@ -411,7 +411,7 @@
                 .map
                   find-target docs-workflow.schema/docs $ [] :design :overview
                   fn (target)
-                    hint-fn $ Fn docs-workflow.schema/DocNode $ -> String
+                    fn-type $ Fn docs-workflow.schema/DocNode $ -> String
                     :title target
               assert= None $ find-target docs-workflow.schema/docs $ [] :design :missing
             :tags $ #{} :unit
@@ -422,7 +422,7 @@
                 m $ js-cast
                   calcit.js/new Remarkable $ js-object (:html true) (:breaks true)
                     :highlight $ fn (code lang)
-                      hint-fn $ Fn String String (-> String) (:features :js-ffi)
+                      fn-type $ Fn String String (-> String) (:features :js-ffi)
                       if (= lang |cirru)
                         contract/expect-string "|Cirru highlight" $ color/generate code
                         .-value $ .highlight-auto highlighter code $ calcit.js/js-array lang
