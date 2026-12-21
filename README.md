@@ -34,9 +34,17 @@ Quick Jump 保留 `.show` 的结果和 dispatcher 的泛型返回关系，不吞
 
 ```cirru.no-check
 docs-workflow.comp.container/comp-container reel docs on-control!
+docs-workflow.comp.container/comp-container-with-links reel docs on-control! doc-links
 ```
 
-`docs-workflow.schema` 提供 `DocNode`、`State`、`Store` 和 `Op`。内部导航发送单个 `Op :states cursor next-state`，不再依赖旧的双参数 dispatch 简写。状态 cursor 仍如实支持混合类型路径，不伪装为 Tag-only。
+`docs-workflow.schema` 提供 `DocNode`、`State`、`Store`、`Op` 和示例 `doc-links`。内部导航发送单个 `Op :states cursor next-state`，不再依赖旧的双参数 dispatch 简写。状态 cursor 仍如实支持混合类型路径，不伪装为 Tag-only。
+
+### 双前端相对 Markdown 链接支持合同
+
+- **mdBook**：标准相对 Markdown 链接（如 `[Guide](guide.md)`）由 mdBook 构建时直接转换为对应 HTML 链接。
+- **SPA 默认入口（`comp-container`）**：不猜测“文件名等于 `DocNode.:key`”，因此默认不拦截正文中的相对 `.md` 链接，避免产生隐式错误跳转。
+- **SPA 受检映射入口（`comp-container-with-links`）**：调用方显式传入 `doc-links : Map String (List Tag)`（如 `|overview.md -> ([] :design :overview)`）。点击正文 `<a>` 时，仅当链接为相对 `.md` 路径（忽略前导 `./` 与尾部 `#hash`/`?query`）、命中 `doc-links` 且目标 `DocNode` 经 `find-target` 确认存在时，才调用 `preventDefault()` 并复用原有 `Op :navigate` 导航与历史记录。
+- **明确不拦截的场景**：外链（`http://`、`https://`、`mailto:`、`//`）、纯页内锚点（`#...`）、根路径（`/...`）、非 `.md` 资源或图片、带 `download` 属性或非 `_self` `target`（如 `target="_blank"`）的链接、带修饰键（Ctrl/Meta/Alt/Shift）的点击，以及未映射或目标不存在的相对链接，一律保留浏览器默认行为。
 
 ## 开发
 
@@ -78,8 +86,6 @@ Remarkable linkify 使用安装包声明的 `remarkable/dist/cjs/linkify.js` 发
 PR 只检查和构建，不上传 COS 或部署；保存原始双前端构建 artifact，使用本地相对路径验收，不改写生成 HTML。生产部署串行完成，资源与页面发布前分别核对 main HEAD。前端 COS 仅上传 `dist/assets`；mdBook 保留原公开前缀。两者都使用 COS Action v1.3.0 自身的 verify，不增加重复校验脚本。原两个服务器目录及 CDN 前缀不变。Actions 使用精确正式 tag，接受 tag 可移动风险。
 
 正式 0.58.2 工具链配对及原 mdBook 双前端构建以 PR Linux CI 的精确提交结果为准。生产部署和正式 tag 发布仍需独立验收。
-
-已知未修复边界：[SPA 相对 Markdown 链接支持合同 #96](https://github.com/calcit-lang/docs-workflow/issues/96) 继续跟踪。双前端构建通过不表示该问题已修复。
 
 ## License
 
