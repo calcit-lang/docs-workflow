@@ -93,6 +93,7 @@ jobs:
         run: |
           mdbook build
           mv book/html/index.html book/html/mdbook.html
+          node --test test/mdbook-highlight.test.mjs
 
       - name: Save original PR frontend builds
         if: github.event_name == 'pull_request'

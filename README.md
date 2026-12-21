@@ -73,13 +73,13 @@ Remarkable linkify 使用安装包声明的 `remarkable/dist/cjs/linkify.js` 发
 
 ## 构建与部署边界
 
-`yarn build` 生成前端资源。CI 另构建 mdBook，保留 `mdbook.html` 入口，二进制下载仍验证原 SHA256。
+`yarn build` 生成前端资源。CI 另构建 mdBook，保留 `mdbook.html` 入口，二进制下载仍验证原 SHA256。仓库通过 `theme/highlight.js` 为 mdBook 注册 `cirru`（别名 `calcit`）与 `clojure`（别名 `clj`、`edn`）语法高亮，下游 mdBook 项目可在 `book.toml` 中配置 `[output.html]` 下的 `theme = ".calcit/modules/docs-workflow/theme"` 复用同一份高亮配置。
 
 PR 只检查和构建，不上传 COS 或部署；保存原始双前端构建 artifact，使用本地相对路径验收，不改写生成 HTML。生产部署串行完成，资源与页面发布前分别核对 main HEAD。前端 COS 仅上传 `dist/assets`；mdBook 保留原公开前缀。两者都使用 COS Action v1.3.0 自身的 verify，不增加重复校验脚本。原两个服务器目录及 CDN 前缀不变。Actions 使用精确正式 tag，接受 tag 可移动风险。
 
 正式 0.58.2 工具链配对及原 mdBook 双前端构建以 PR Linux CI 的精确提交结果为准。生产部署和正式 tag 发布仍需独立验收。
 
-已知未修复边界：[mdBook Cirru/Clojure 高亮缺失 #95](https://github.com/calcit-lang/docs-workflow/issues/95) 与 [SPA 相对 Markdown 链接支持合同 #96](https://github.com/calcit-lang/docs-workflow/issues/96) 继续跟踪。双前端构建通过不表示这些问题已修复。
+已知未修复边界：[SPA 相对 Markdown 链接支持合同 #96](https://github.com/calcit-lang/docs-workflow/issues/96) 继续跟踪。双前端构建通过不表示该问题已修复。
 
 ## License
 
