@@ -69,7 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           yarn build
-          node --test test/navigation.test.mjs
+          node --test test/navigation.test.mjs test/css-entry.test.mjs
 
       - name: Install verified mdBook binaries
         run: |

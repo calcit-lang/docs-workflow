@@ -46,6 +46,34 @@ docs-workflow.comp.container/comp-container-with-links reel docs on-control! doc
 - **SPA 受检映射入口（`comp-container-with-links`）**：调用方显式传入 `doc-links : Map String (List Tag)`（如 `|overview.md -> ([] :design :overview)`）。点击正文 `<a>` 时，仅当链接为相对 `.md` 路径（忽略前导 `./` 与尾部 `#hash`/`?query`）、命中 `doc-links` 且目标 `DocNode` 经 `find-target` 确认存在时，才调用 `preventDefault()` 并复用原有 `Op :navigate` 导航与历史记录。
 - **明确不拦截的场景**：外链（`http://`、`https://`、`mailto:`、`//`）、纯页内锚点（`#...`）、根路径（`/...`）、非 `.md` 资源或图片、带 `download` 属性或非 `_self` `target`（如 `target="_blank"`）的链接、带修饰键（Ctrl/Meta/Alt/Shift）的点击，以及未映射或目标不存在的相对链接，一律保留浏览器默认行为。
 
+### 样式入口与源码模块消费配置
+
+当作为 Caps 源码模块消费（`.calcit/modules/docs-workflow` 指向无 `node_modules` 的干净只读模块缓存）时，支持以下两种样式接入方式，均无需为模块缓存安装 npm 包或复制样式文件：
+
+- **方式一：独立模块样式入口 `assets/docs-workflow.css`（无需修改 Vite symlink 解析）**
+
+  `assets/docs-workflow.css` 仅包含模块自有样式（`./github-gist.css`、输入框 placeholder 与 `./calcit-tile.png`），不含 bare npm `@import`。消费者在项目中安装 `github-markdown-css` 与 `cirru-color`，并在自己的 CSS 入口分别导入：
+
+  ```css
+  @import url("github-markdown-css/github-markdown.css");
+  @import url("cirru-color/assets/cirru.css");
+  @import url("../.calcit/modules/docs-workflow/assets/docs-workflow.css");
+  ```
+
+- **方式二：直接复用聚合入口 `assets/main.css`（配合 Vite `resolve.preserveSymlinks`）**
+
+  `assets/main.css` 保持向后兼容，聚合导入 `github-markdown-css`、`cirru-color` 与 `./docs-workflow.css`。若直接导入 `.calcit/modules/docs-workflow/assets/main.css`，需在消费者 `vite.config.mjs` 中启用：
+
+  ```js
+  export default defineConfig({
+    resolve: {
+      preserveSymlinks: true,
+    },
+  });
+  ```
+
+  启用 `preserveSymlinks: true` 后，Vite 会沿符号链接路径从消费者自身的 `node_modules` 解析 bare npm `@import`，并避免开发服务器中 `calcit-tile.png` 的 realpath 超出项目根目录而放宽 `server.fs.allow`。
+
 ## 开发
 
 项目只维护 `calcit.cirru` / `deps.cirru`。Snapshot 必须通过 Calcit CLI 查询、编辑，不直接文本修改。
@@ -64,7 +92,7 @@ calcit --check-only --all-defs
 calcit fix --workflow strict --verify
 calcit test --require-match --summary-only
 yarn build
-node --test test/navigation.test.mjs
+node --test test/navigation.test.mjs test/css-entry.test.mjs
 ```
 
 保留原两项定义内路径/历史测试；Node 回归执行实际生成的组件事件，按当前 Respo 直接传入 dispatcher 的方式进入原 updater，覆盖页面、子页面、父级、历史及快速导航。原业务断言保留；它不替代真实浏览器的 DOM、样式或键盘验收。
