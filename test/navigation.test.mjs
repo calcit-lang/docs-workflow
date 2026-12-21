@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as c from '../js-out/calcit.core.mjs';
 import * as schema from '../js-out/docs-workflow.schema.mjs';
-import { comp_container } from '../js-out/docs-workflow.comp.container.mjs';
+import { comp_container, comp_container_with_links } from '../js-out/docs-workflow.comp.container.mjs';
 import { updater } from '../js-out/docs-workflow.updater.mjs';
 import { new_reel } from '../js-out/reel.typed.mjs';
 import { event__GT_edn } from '../js-out/respo.util.format.mjs';
@@ -115,4 +115,97 @@ test('real navigation callbacks retain paths and history with the single-op disp
   assert.equal(quickShown(), false);
   keydown('p', false, true);
   assert.equal(quickShown(), true);
+});
+
+test('checked relative Markdown links navigate via dispatcher without hijacking other links', () => {
+  let store = schema.store;
+  const ops = [];
+  const dispatch = op => {
+    ops.push(op);
+    store = updater(store, op, 'doc-link-test', 0);
+    return undefined;
+  };
+  const onControl = () => assert.fail('Doc link navigation must use the document dispatcher');
+  const state = () => some(c.get(field(store, 'states'), tag('data')));
+
+  function makeAnchorEvent(attrs, extra = {}) {
+    let prevented = false;
+    const anchor = {
+      closest: selector => (selector === 'a' ? anchor : null),
+      getAttribute: name => (Object.prototype.hasOwnProperty.call(attrs, name) ? attrs[name] : null),
+    };
+    const rawEvent = {
+      type: 'click',
+      target: anchor,
+      defaultPrevented: false,
+      ctrlKey: false,
+      metaKey: false,
+      altKey: false,
+      shiftKey: false,
+      preventDefault() {
+        prevented = true;
+        this.defaultPrevented = true;
+      },
+      ...extra,
+    };
+    return { rawEvent, wasPrevented: () => prevented };
+  }
+
+  function clickDocLink(containerFn, args, attrs, extra = {}) {
+    const targets = clickable(containerFn(...args));
+    const docTarget = targets.find(x => x.owner === 'comp-doc-page-with-links');
+    assert.ok(docTarget, 'Missing comp-doc-page-with-links click handler');
+    const { rawEvent, wasPrevented } = makeAnchorEvent(attrs, extra);
+    docTarget.listener(event__GT_edn(rawEvent), dispatch);
+    return wasPrevented();
+  }
+
+  // Mapped relative .md link navigates via Op :navigate and calls preventDefault()
+  assert.equal(
+    clickDocLink(comp_container_with_links, [new_reel(store), schema.docs, onControl, schema.doc_links], {
+      href: './overview.md#intro',
+    }),
+    true,
+  );
+  assert.deepEqual(path(field(state(), 'selected')), ['design', 'overview']);
+  assert.equal(ops.length, 1);
+  assert.equal(enumTag(ops[0]), 'navigate');
+  assert.equal(ops[0].__enum, 'docs-workflow.schema/Op');
+
+  // Mapped top-level relative .md link also navigates
+  assert.equal(
+    clickDocLink(comp_container_with_links, [new_reel(store), schema.docs, onControl, schema.doc_links], {
+      href: 'cirru.md',
+    }),
+    true,
+  );
+  assert.deepEqual(path(field(state(), 'selected')), ['cirru']);
+  assert.equal(ops.length, 2);
+
+  // External link, hash anchor, download, target=_blank, modifier click, non-md asset, and unmapped .md are never hijacked
+  const passthroughCases = [
+    [{ href: 'https://example.com/guide.md' }, {}],
+    [{ href: '#section-1' }, {}],
+    [{ href: 'guide.md', download: '' }, {}],
+    [{ href: 'guide.md', target: '_blank' }, {}],
+    [{ href: 'guide.md' }, { ctrlKey: true }],
+    [{ href: 'guide.md' }, { metaKey: true }],
+    [{ href: './calcit-tile.png' }, {}],
+    [{ href: 'unmapped.md' }, {}],
+  ];
+  for (const [attrs, extra] of passthroughCases) {
+    assert.equal(
+      clickDocLink(comp_container_with_links, [new_reel(store), schema.docs, onControl, schema.doc_links], attrs, extra),
+      false,
+      `Should not intercept ${JSON.stringify(attrs)} ${JSON.stringify(extra)}`,
+    );
+  }
+  assert.equal(ops.length, 2);
+
+  // Backward-compatible 3-arg comp-container does not guess filename == key
+  assert.equal(
+    clickDocLink(comp_container, [new_reel(store), schema.docs, onControl], { href: 'guide.md' }),
+    false,
+  );
+  assert.equal(ops.length, 2);
 });
