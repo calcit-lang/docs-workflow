@@ -3,18 +3,16 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |docs-workflow
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'docs-workflow.main/main!) (:mode :js) (:reload-fn 'docs-workflow.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'docs-workflow.main/main!) (:mode :js) (:reload-fn 'docs-workflow.main/reload!) (:target :browser)
       :modules $ [] |respo.calcit/ |respo-ui.calcit/ |respo-markdown.calcit/ |reel.calcit/ |respo-router.calcit/ |alerts.calcit/ |js-ffi/
       :type-slots $ {} $ :dispatch-op 'docs-workflow.schema/Op
   :files $ {}
     'docs-workflow.comp.container $ %{} 'FileEntry
       :defs $ {}
-        '*text-content $ %{} 'CodeEntry (:doc |)
+        '*text-content $ %{} 'CodeEntry
           :code $ quote $ defref *text-content ([])
-          :examples $ []
           :schema $ quote $ Ref (List String)
-        'comp-child-entries $ %{} 'CodeEntry (:doc |)
+        'comp-child-entries $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-child-entries (parent-path entries on-select)
             div
               {} $ :class-name style-child-entries-block
@@ -39,29 +37,26 @@
                         Some $ <> "|☰" $ {}
                           :color $ hsl 180 80 60
                         , None
-          :examples $ []
           :schema $ quote $ Fn (List Tag) (List docs-workflow.schema/DocNode)
             Fn (List Tag)
               Fn docs-workflow.schema/Op $ -> Unit
               -> Unit
             -> respo.schema/Component
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (reel docs on-control!)
             render-container reel docs on-control! $ {}
-          :examples $ []
           :schema $ quote $ Fn (reel.typed/State docs-workflow.schema/Op docs-workflow.schema/Store) (List docs-workflow.schema/DocNode)
             Fn reel.typed/Control (-> Unit) (:features :io :state)
             -> respo.schema/Component
             :features :io :js-ffi :state
-        'comp-container-with-links $ %{} 'CodeEntry (:doc |)
+        'comp-container-with-links $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container-with-links (reel docs on-control! doc-links) (render-container reel docs on-control! doc-links)
-          :examples $ []
           :schema $ quote $ Fn (reel.typed/State docs-workflow.schema/Op docs-workflow.schema/Store) (List docs-workflow.schema/DocNode)
             Fn reel.typed/Control (-> Unit) (:features :io :state)
             Map String $ List Tag
             -> respo.schema/Component
             :features :io :js-ffi :state
-        'comp-doc-page $ %{} 'CodeEntry (:doc |)
+        'comp-doc-page $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-doc-page (target)
             match target
               (:some target-value)
@@ -86,9 +81,8 @@
                         nativeSpeechOne (.join-str @*text-content &newline)
                           .unwrap-or (get-env |lang) |en-US
               (:none) (<> |)
-          :examples $ []
           :schema $ quote $ Fn (Option docs-workflow.schema/DocNode) (-> respo.schema/Component) (:features :js-ffi)
-        'comp-doc-page-with-links $ %{} 'CodeEntry (:doc |)
+        'comp-doc-page-with-links $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-doc-page-with-links (target docs doc-links on-select)
             match target
               (:some target-value)
@@ -112,7 +106,6 @@
                                 on-select target-path d!
                                 , &unit
               (:none) (<> |)
-          :examples $ []
           :schema $ quote $ Fn (Option docs-workflow.schema/DocNode) (List docs-workflow.schema/DocNode)
             Map String $ List Tag
             Fn (List Tag)
@@ -120,7 +113,7 @@
               -> Unit
             -> respo.schema/Component
             :features :js-ffi
-        'comp-history-menu $ %{} 'CodeEntry (:doc |)
+        'comp-history-menu $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-history-menu (history docs on-select)
             keyed-> ({})
               -> history $ map-indexed $ fn (idx path)
@@ -137,7 +130,6 @@
                     <> $ match target
                       (:some target-value) (:title target-value)
                       (:none) |
-          :examples $ []
           :schema $ quote $ Fn
             List $ List Tag
             List docs-workflow.schema/DocNode
@@ -145,7 +137,7 @@
               Fn docs-workflow.schema/Op $ -> Unit
               -> Unit
             -> respo.schema/Component
-        'comp-nav-tree $ %{} 'CodeEntry (:doc |)
+        'comp-nav-tree $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-nav-tree (docs base-path on-select)
             keyed-> ({})
               -> docs $ map $ fn (entry)
@@ -172,13 +164,12 @@
                             conj base-path $ :key entry
                             , on-select
                         , None
-          :examples $ []
           :schema $ quote $ Fn (List docs-workflow.schema/DocNode) (List Tag)
             Fn (List Tag)
               Fn docs-workflow.schema/Op $ -> Unit
               -> Unit
             -> respo.schema/Component
-        'comp-page-entries $ %{} 'CodeEntry (:doc |)
+        'comp-page-entries $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-page-entries (selected parent-path entries on-select)
             div
               {} $ :style $ {} (:min-width |240px) (:max-width |320px)
@@ -204,13 +195,12 @@
                           Some $ <> "|☰" $ {}
                             :color $ hsl 180 80 60
                           , None
-          :examples $ []
           :schema $ quote $ Fn Tag (List Tag) (List docs-workflow.schema/DocNode)
             Fn (List Tag)
               Fn docs-workflow.schema/Op $ -> Unit
               -> Unit
             -> respo.schema/Component
-        'comp-parent-menu $ %{} 'CodeEntry (:doc |)
+        'comp-parent-menu $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-parent-menu (selected docs on-select)
             keyed->
               {} $ :style $ {}
@@ -236,13 +226,12 @@
                           (:some target-value) (:title target-value)
                           (:none) "|NOT FOUND"
                 []
-          :examples $ []
           :schema $ quote $ Fn (List Tag) (List docs-workflow.schema/DocNode)
             Fn (List Tag)
               Fn docs-workflow.schema/Op $ -> Unit
               -> Unit
             -> respo.schema/Component
-        'css-doc $ %{} 'CodeEntry (:doc |)
+        'css-doc $ %{} 'CodeEntry
           :code $ quote $ defstyle css-doc
             {}
               |& $ {} $ :font-size |15px
@@ -252,9 +241,8 @@
                 :padding "|0 6px"
                 :border-radius |3px
                 :border $ str "|1px solid " $ hsl 0 0 90
-          :examples $ []
           :schema $ quote String
-        'css-doc-page $ %{} 'CodeEntry (:doc |)
+        'css-doc-page $ %{} 'CodeEntry
           :code $ quote $ defstyle css-doc-page
             {}
               |& $ .merge ui/expand $ {} (:padding "|8px 16px")
@@ -262,15 +250,13 @@
                 :position |relative
               "|& iframe" $ {} $ :border
                 str "|1px solid " $ hsl 0 0 86
-          :examples $ []
           :schema $ quote String
-        'css-layout $ %{} 'CodeEntry (:doc |)
+        'css-layout $ %{} 'CodeEntry
           :code $ quote $ defstyle css-layout
             {} $ |& $ {} (:padding "|0 8px") (:width |20%) (:min-width |266px) (:background-color |white)
               :border-right $ str "|1px solid " $ hsl 0 0 94
-          :examples $ []
           :schema $ quote String
-        'css-markdown $ %{} 'CodeEntry (:doc |)
+        'css-markdown $ %{} 'CodeEntry
           :code $ quote $ defstyle css-markdown
             {}
               "|& p code" $ {}
@@ -280,14 +266,12 @@
                 :margin "|-2px 2px"
               "|& pre" $ {} (:background-color "|hsla(0, 0%, 96%, 0.5)") (:border "|1px solid #eee") (:padding "|2px 8px") (:line-height |1.4) (:min-width |400px) (:border-radius |4px) (:overflow |auto)
               "|& blockquote" $ {} (:margin "|16px 0") (:padding "|1px 16px") (:color |#777) (:background-color |#eee8e8) (:border-left "|4px solid #ccc") (:line-height |1.5em)
-          :examples $ []
           :schema $ quote String
-        'css-speech-button $ %{} 'CodeEntry (:doc |)
+        'css-speech-button $ %{} 'CodeEntry
           :code $ quote $ defstyle css-speech-button
             {} $ |& $ {} (:position |absolute) (:top |32px) (:right |8px) (:font-family css/font-fancy)
-          :examples $ []
           :schema $ quote String
-        'extract-doc-link-href $ %{} 'CodeEntry (:doc |)
+        'extract-doc-link-href $ %{} 'CodeEntry
           :code $ quote $ defn extract-doc-link-href (e)
             let
                 raw-event $ :event e
@@ -312,21 +296,19 @@
                                   (:some t)
                                     and (not= t |) (not= t |_self)
                               if skip-target? None $ js-nullish->option $ .get-attribute anchor |href
-          :examples $ []
           :schema $ quote $ Fn respo.schema/RespoEvent
             -> $ Option String
             :features :js-ffi
-        'find-entries $ %{} 'CodeEntry (:doc |)
+        'find-entries $ %{} 'CodeEntry
           :code $ quote $ defn find-entries (entries path)
             if (empty? path) entries $ match (find-target entries path)
               (:some target) (:children target)
               (:none)
                 do (js/console.warn "|no entries found for" entries path) ([])
-          :examples $ []
           :schema $ quote $ Fn (List docs-workflow.schema/DocNode) (List Tag)
             -> $ List docs-workflow.schema/DocNode
             :features :js-ffi
-        'find-target $ %{} 'CodeEntry (:doc |)
+        'find-target $ %{} 'CodeEntry
           :code $ quote $ defn find-target (entries path)
             match (first path)
               (:none) None
@@ -341,7 +323,6 @@
                       Some target
                       find-target (:children target) (rest path)
                   (:none) None
-          :examples $ []
           :schema $ quote $ Fn (List docs-workflow.schema/DocNode) (List Tag)
             -> $ Option docs-workflow.schema/DocNode
             :features :js-ffi
@@ -355,7 +336,7 @@
                     :title target
               assert= None $ find-target docs-workflow.schema/docs $ [] :design :missing
             :tags $ #{} :unit
-        'make-markdown-parser $ %{} 'CodeEntry (:doc |)
+        'make-markdown-parser $ %{} 'CodeEntry
           :code $ quote $ defn make-markdown-parser ()
             let
                 highlighter $ js-cast hljs 'docs-workflow.schema/HighlightJsHost
@@ -369,13 +350,11 @@
                   , 'docs-workflow.schema/RemarkableHost
               .use m $ contract/expect-function "|Remarkable linkify plugin" linkify
               , m
-          :examples $ []
           :schema $ quote $ Fn (-> docs-workflow.schema/RemarkableHost) (:features :js-ffi)
-        'md $ %{} 'CodeEntry (:doc |)
+        'md $ %{} 'CodeEntry
           :code $ quote $ def md (make-markdown-parser)
-          :examples $ []
           :schema $ quote docs-workflow.schema/RemarkableHost
-        'next-path $ %{} 'CodeEntry (:doc |)
+        'next-path $ %{} 'CodeEntry
           :code $ quote $ defn next-path (state path)
             let
                 xs $ :history state
@@ -385,7 +364,6 @@
                   butlast xs
                   , xs
                 , path
-          :examples $ []
           :schema $ quote $ Fn docs-workflow.schema/State (List Tag) (-> docs-workflow.schema/State)
           :tests $ [] $ %{} 'TestEntry (:name |preserves-history-order-and-cap)
             :code $ quote $ do
@@ -404,7 +382,7 @@
                   docs-workflow.schema/State :selected ([] :a) :history $ [] ([] :a) ([] :b) ([] :c) ([] :d) ([] :e)
                   [] :b
             :tags $ #{} :unit
-        'normalize-doc-link $ %{} 'CodeEntry (:doc |)
+        'normalize-doc-link $ %{} 'CodeEntry
           :code $ quote $ defn normalize-doc-link (href)
             let
                 trimmed $ .trim href
@@ -424,7 +402,6 @@
                     if (.starts-with? s |./)
                       recur $ .strip-prefix s |./
                       if (.ends-with? s |.md) (Some s) None
-          :examples $ []
           :schema $ quote $ Fn String
             -> $ Option String
           :tests $ [] $ %{} 'TestEntry (:name |normalizes-relative-md-links)
@@ -442,7 +419,7 @@
               assert= None $ normalize-doc-link |./diagram.png
               assert= None $ normalize-doc-link |
               , &unit
-        'render-container $ %{} 'CodeEntry (:doc |)
+        'render-container $ %{} 'CodeEntry
           :code $ quote $ defn render-container (reel docs on-control! doc-links)
             let
                 store $ :store reel
@@ -579,13 +556,12 @@
                 if dev?
                   Some $ comp-typed-reel (>> states :reel) reel ({}) on-control!
                   , None
-          :examples $ []
           :schema $ quote $ Fn (reel.typed/State docs-workflow.schema/Op docs-workflow.schema/Store) (List docs-workflow.schema/DocNode)
             Fn reel.typed/Control (-> Unit) (:features :io :state)
             Map String $ List Tag
             -> respo.schema/Element
             :features :io :js-ffi :state
-        'resolve-doc-link $ %{} 'CodeEntry (:doc |)
+        'resolve-doc-link $ %{} 'CodeEntry
           :code $ quote $ defn resolve-doc-link (docs doc-links href)
             match (normalize-doc-link href)
               (:none) None
@@ -596,7 +572,6 @@
                     match (find-target docs target-path)
                       (:some _) (Some target-path)
                       (:none) None
-          :examples $ []
           :schema $ quote $ Fn (List docs-workflow.schema/DocNode)
             Map String $ List Tag
             , String
@@ -622,50 +597,44 @@
               assert= None $ resolve-doc-link sample-docs links |https://example.com/guide.md
               assert= None $ resolve-doc-link sample-docs links |#heading
               , &unit
-        'style-child-entries-block $ %{} 'CodeEntry (:doc |)
+        'style-child-entries-block $ %{} 'CodeEntry
           :code $ quote $ defstyle style-child-entries-block
             {} $ |& $ {} (:padding |8px) (:min-width |320px) (:max-width |400px) (:background-color |white) (:margin "|8px 12px") (:border-radius |4px)
               :border $ str "|1px solid " $ hsl 0 0 86
-          :examples $ []
           :schema $ quote String
-        'style-child-entry $ %{} 'CodeEntry (:doc |)
+        'style-child-entry $ %{} 'CodeEntry
           :code $ quote $ defstyle style-child-entry
             {}
               |& $ {} (:padding "|0 8px") (:cursor |pointer) (:transition-duration |200ms) (:line-height |2.4)
               |&:hover $ {} $ :background-color
                 hsl 190 10 70 $ Some 0.1
-          :examples $ []
           :schema $ quote String
-        'style-doc-entry $ %{} 'CodeEntry (:doc |)
+        'style-doc-entry $ %{} 'CodeEntry
           :code $ quote $ defstyle style-doc-entry
             {} (|& style-entry)
               |&:hover $ {} $ :background-color
                 hsl 190 10 70 $ Some 0.1
-          :examples $ []
           :schema $ quote String
-        'style-doc-entry-selected $ %{} 'CodeEntry (:doc |)
+        'style-doc-entry-selected $ %{} 'CodeEntry
           :code $ quote $ defstyle style-doc-entry-selected
             {}
               |& $ {} $ :border-left
                 str "|8px solid " $ hsl 200 90 70
               |&:hover $ {} $ :border-left
                 str "|10px solid " $ hsl 200 90 70
-          :examples $ []
           :schema $ quote String
-        'style-entry $ %{} 'CodeEntry (:doc |)
+        'style-entry $ %{} 'CodeEntry
           :code $ quote $ def style-entry
             {} (:padding "|0 8px") (:cursor |pointer) (:transition-duration |200ms) (:line-height |2.4)
               :border-bottom $ str "|1px solid " $ hsl 0 0 92
               :border-left $ str "|0px solid " $ hsl 200 90 60
-          :examples $ []
           :schema $ quote $ Map Tag String
-        'style-history-entry $ %{} 'CodeEntry (:doc |)
+        'style-history-entry $ %{} 'CodeEntry
           :code $ quote $ defstyle style-history-entry
             {} $ |& $ {} (:cursor |pointer) (:padding "|0 8px") (:font-size |12px)
               :color $ hsl 0 0 60
-          :examples $ []
           :schema $ quote String
-        'style-jump $ %{} 'CodeEntry (:doc |)
+        'style-jump $ %{} 'CodeEntry
           :code $ quote $ defstyle style-jump
             {}
               |& $ {}
@@ -673,46 +642,41 @@
                 :cursor |pointer
                 :opacity |0.6
               |&:hover $ {} $ :opacity |1
-          :examples $ []
           :schema $ quote String
-        'style-jump-modal $ %{} 'CodeEntry (:doc |)
+        'style-jump-modal $ %{} 'CodeEntry
           :code $ quote $ defstyle style-jump-modal
             {} $ |& $ {} (:padding "|16px 16px 120px")
               :border-top $ str "|1px solid " $ hsl 0 0 94
-          :examples $ []
           :schema $ quote String
-        'style-title $ %{} 'CodeEntry (:doc |)
+        'style-title $ %{} 'CodeEntry
           :code $ quote $ defstyle style-title
             {} $ |& $ {} (:font-family ui/font-fancy) (:font-size |18px) (:font-weight |300)
               :color $ hsl 0 0 60
-          :examples $ []
           :schema $ quote String
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns docs-workflow.comp.container
-          :require (respo-ui.core :as ui)
-            respo-ui.core :refer $ hsl
-            respo.core :refer $ defcomp defeffect <> >> div button textarea span input keyed-> keyed-element a
-            respo.comp.space :refer $ space-x space-y
-            reel.comp.reel :refer $ comp-typed-reel
-            respo-md.comp.md :refer $ comp-md
-            docs-workflow.config :refer $ dev?
-            |remarkable :refer $ Remarkable
-            |remarkable/dist/cjs/linkify.js :refer $ linkify
-            |highlight.js :default hljs
-            |cirru-color :as color
-            respo-alerts.core :refer $ use-modal-with ModalActions
-            respo.css :refer $ defstyle
-            respo-ui.css :as css
-            respo.comp.global-keydown :refer $ comp-global-keydown
-            js-ffi.contract :as contract
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns docs-workflow.comp.container $ :require (respo-ui.core :as ui)
+          respo-ui.core :refer $ hsl
+          respo.core :refer $ defcomp defeffect <> >> div button textarea span input keyed-> keyed-element a
+          respo.comp.space :refer $ space-x space-y
+          reel.comp.reel :refer $ comp-typed-reel
+          respo-md.comp.md :refer $ comp-md
+          docs-workflow.config :refer $ dev?
+          |remarkable :refer $ Remarkable
+          |remarkable/dist/cjs/linkify.js :refer $ linkify
+          |highlight.js :default hljs
+          |cirru-color :as color
+          respo-alerts.core :refer $ use-modal-with ModalActions
+          respo.css :refer $ defstyle
+          respo-ui.css :as css
+          respo.comp.global-keydown :refer $ comp-global-keydown
+          js-ffi.contract :as contract
     'docs-workflow.config $ %{} 'FileEntry
       :defs $ {}
-        'dev? $ %{} 'CodeEntry (:doc |)
+        'dev? $ %{} 'CodeEntry
           :code $ quote $ def dev?
             = |dev $ .unwrap-or (get-env |mode) |release
-          :examples $ []
           :schema $ quote Bool
-        'register-languages! $ %{} 'CodeEntry (:doc |)
+        'register-languages! $ %{} 'CodeEntry
           :code $ quote $ defn register-languages! ()
             let
                 highlighter $ js-cast hljs 'docs-workflow.schema/HighlightJsHost
@@ -721,31 +685,26 @@
               .register-language highlighter |rust rust-lang
               .register-language highlighter |glsl glsl-lang
               , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi)
-        'site $ %{} 'CodeEntry (:doc |)
+        'site $ %{} 'CodeEntry
           :code $ quote $ def site (docs-workflow.schema/SiteConfig :storage-key |workflow)
-          :examples $ []
           :schema $ quote docs-workflow.schema/SiteConfig
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns docs-workflow.config
-          :require (|highlight.js/lib/languages/rust :default rust-lang) (|highlight.js/lib/languages/clojure :default clojure-lang) (|highlight.js/lib/languages/bash :default bash-lang) (|highlight.js/lib/languages/glsl :default glsl-lang) (|highlight.js :default hljs)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns docs-workflow.config $ :require (|highlight.js/lib/languages/rust :default rust-lang) (|highlight.js/lib/languages/clojure :default clojure-lang) (|highlight.js/lib/languages/bash :default bash-lang) (|highlight.js/lib/languages/glsl :default glsl-lang) (|highlight.js :default hljs)
     'docs-workflow.main $ %{} 'FileEntry
       :defs $ {}
-        '*reel $ %{} 'CodeEntry (:doc |)
+        '*reel $ %{} 'CodeEntry
           :code $ quote $ defref *reel (typed/new-reel schema/store)
-          :examples $ []
           :schema $ quote $ Ref (typed/State schema/Op schema/Store)
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (op)
             when config/dev? $ println |Dispatch: op
             reset! *reel $ typed/record-op updater @*reel op (generate-id!)
               :timestamp $ shared/date-now-snapshot
             render-app!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :js-ffi :state)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (config/register-languages!)
             println "|Running mode:" $ if config/dev? |dev |release
             if config/dev? $ calcit.js/load-console-formatter!
@@ -759,23 +718,20 @@
               when (some? raw)
                 dispatch! $ :: :hydrate-storage $ parse-cirru-edn raw
             println "|App started."
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'on-control! $ %{} 'CodeEntry (:doc |)
+        'on-control! $ %{} 'CodeEntry
           :code $ quote $ defn on-control! (control)
             reset! *reel $ typed/apply-control updater @*reel control
             render-app!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn typed/Control (-> Unit) (:features :io :js-ffi :state)
-        'persist-storage! $ %{} 'CodeEntry (:doc |)
+        'persist-storage! $ %{} 'CodeEntry
           :code $ quote $ defn persist-storage! () (js/console.log |persist)
             js/localStorage.setItem (:storage-key config/site)
               format-cirru-edn $ :store @*reel
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
               do (clear-cache!)
@@ -788,9 +744,8 @@
                   hud-err! $ js-cast hud! $ Fn String (JsNullish JsObject) (-> Unit)
                 hud-err! |error build-errors
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             match (browser/query-selector |.app)
               (:some element)
@@ -798,77 +753,66 @@
                   fn () $ comp-container-with-links @*reel schema/docs on-control! schema/doc-links
                   , dispatch!
               (:none) (raise "|Missing .app mount element")
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns docs-workflow.main
-          :require
-            respo.core :refer $ render-with! clear-cache!
-            docs-workflow.updater :refer $ updater
-            docs-workflow.schema :as schema
-            reel.util :refer $ listen-devtools-toggle!
-            reel.typed :as typed
-            docs-workflow.config :as config
-            js-ffi.shared :as shared
-            |./calcit.build-errors :default build-errors
-            |bottom-tip :default hud!
-            js-ffi.browser :as browser
-            respo.ffi.browser :refer $ narrow-element
-            docs-workflow.comp.container :refer $ comp-container-with-links
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns docs-workflow.main $ :require
+          respo.core :refer $ render-with! clear-cache!
+          docs-workflow.updater :refer $ updater
+          docs-workflow.schema :as schema
+          reel.util :refer $ listen-devtools-toggle!
+          reel.typed :as typed
+          docs-workflow.config :as config
+          js-ffi.shared :as shared
+          |./calcit.build-errors :default build-errors
+          |bottom-tip :default hud!
+          js-ffi.browser :as browser
+          respo.ffi.browser :refer $ narrow-element
+          docs-workflow.comp.container :refer $ comp-container-with-links
     'docs-workflow.schema $ %{} 'FileEntry
       :defs $ {}
-        'DocNode $ %{} 'CodeEntry (:doc |)
+        'DocNode $ %{} 'CodeEntry
           :code $ quote $ defstruct DocNode (:title String) (:key Tag) (:content String)
             :children $ List docs-workflow.schema/DocNode
-          :examples $ []
           :schema $ quote StructDef
-        'HighlightJsHost $ %{} 'CodeEntry (:doc |)
+        'HighlightJsHost $ %{} 'CodeEntry
           :code $ quote $ deftrait HighlightJsHost
             .highlight-auto $ Fn docs-workflow.schema/HighlightJsHost String JsObject $ -> docs-workflow.schema/HighlightResultHost
             .register-language $ Fn docs-workflow.schema/HighlightJsHost String JsObject $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} $ :register-language |registerLanguage
           :schema $ quote Trait
-        'HighlightResultHost $ %{} 'CodeEntry (:doc |)
+        'HighlightResultHost $ %{} 'CodeEntry
           :code $ quote $ deftrait HighlightResultHost (:value 'String)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'Op $ %{} 'CodeEntry (:doc |)
+        'Op $ %{} 'CodeEntry
           :code $ quote $ defenum Op
             :states (List respo.schema/CoordKey) (Map respo.schema/CoordKey StateValue)
             :navigate (List respo.schema/CoordKey) docs-workflow.schema/State
             :hydrate-storage docs-workflow.schema/Store
-          :examples $ []
           :schema $ quote EnumDef
-        'RemarkableHost $ %{} 'CodeEntry (:doc |)
+        'RemarkableHost $ %{} 'CodeEntry
           :code $ quote $ deftrait RemarkableHost
             .render $ Fn docs-workflow.schema/RemarkableHost String $ -> String
             .use $ Fn docs-workflow.schema/RemarkableHost JsObject $ -> docs-workflow.schema/RemarkableHost
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'SiteConfig $ %{} 'CodeEntry (:doc |)
+        'SiteConfig $ %{} 'CodeEntry
           :code $ quote $ defstruct SiteConfig (:storage-key String)
-          :examples $ []
           :schema $ quote StructDef
-        'State $ %{} 'CodeEntry (:doc |)
+        'State $ %{} 'CodeEntry
           :code $ quote $ defstruct State
             :selected $ List Tag
             :history $ List $ List Tag
-          :examples $ []
           :schema $ quote StructDef
-        'StateValue $ %{} 'CodeEntry (:doc |)
+        'StateValue $ %{} 'CodeEntry
           :code $ quote $ defunion StateValue Bool Number String Tag State (List StateValue) (Map respo.schema/CoordKey StateValue)
-          :examples $ []
           :schema $ quote UnionDef
-        'Store $ %{} 'CodeEntry (:doc |)
+        'Store $ %{} 'CodeEntry
           :code $ quote $ defstruct Store
             :states $ Map respo.schema/CoordKey StateValue
-          :examples $ []
           :schema $ quote StructDef
-        'doc-links $ %{} 'CodeEntry (:doc |)
+        'doc-links $ %{} 'CodeEntry
           :code $ quote $ def doc-links
             {}
               |guide.md $ [] :guide
@@ -876,9 +820,8 @@
               |overview.md $ [] :design :overview
               |about.md $ [] :about
               |cirru.md $ [] :cirru
-          :examples $ []
           :schema $ quote $ Map String (List Tag)
-        'docs $ %{} 'CodeEntry (:doc |)
+        'docs $ %{} 'CodeEntry
           :code $ quote $ def docs
             []
               DocNode :title |Guide :key :guide :content (load-doc |guide.md) :children $ []
@@ -888,25 +831,22 @@
                 DocNode :title |Overview :key :overview :content (load-doc |overview.md) :children $ [] $ DocNode :title |Cirru :key :cirru :content (load-doc |cirru.md) :children ([])
               DocNode :title |About :key :about :content (load-doc |about.md) :children $ []
               DocNode :title |Cirru :key :cirru :content (load-doc |cirru.md) :children $ []
-          :examples $ []
           :schema $ quote $ List DocNode
-        'load-doc $ %{} 'CodeEntry (:doc |)
+        'load-doc $ %{} 'CodeEntry
           :code $ quote $ defmacro load-doc (filename)
             quasiquote $ include-text $ ~ (str |docs/ filename)
-          :examples $ []
           :schema $ quote $ Macro Syntax
             -> $ Expr String
             :capabilities :fs-read
-        'store $ %{} 'CodeEntry (:doc |)
+        'store $ %{} 'CodeEntry
           :code $ quote $ def store
             Store :states $ {}
-          :examples $ []
           :schema $ quote Store
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns docs-workflow.schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns docs-workflow.schema
     'docs-workflow.updater $ %{} 'FileEntry
       :defs $ {} $ 'updater
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn updater (store op op-id op-time)
             match op
               (:states cursor s)
@@ -921,8 +861,7 @@
                   update-state-tree (:states store) cursor navigation
                   Map respo.schema/CoordKey docs-workflow.schema/StateValue
               (:hydrate-storage d) d
-          :examples $ []
           :schema $ quote $ Fn docs-workflow.schema/Store docs-workflow.schema/Op String Number (-> docs-workflow.schema/Store)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns docs-workflow.updater
-          :require $ respo.cursor :refer $ update-state-tree
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns docs-workflow.updater $ :require
+          respo.cursor :refer $ update-state-tree
