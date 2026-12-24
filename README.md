@@ -4,7 +4,7 @@
 
 Demo：http://repo.calcit-lang.org/docs-workflow/
 
-在线浏览源码（Calcit Viewer）：[calcit-lang/docs-workflow](https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/docs-workflow)（基于本模板创建项目后，请将链接中的 `?repo=<owner>/<repo>` 替换为你的仓库）
+在线浏览源码（Calcit Viewer）：<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/docs-workflow" target="_blank" rel="noopener noreferrer">calcit-lang/docs-workflow</a>（基于本模板创建项目后，请将链接中的 `?repo=<owner>/<repo>` 替换为你的仓库）
 
 ## 使用者需要注意
 
