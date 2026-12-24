@@ -4,6 +4,8 @@
 
 Demo：http://repo.calcit-lang.org/docs-workflow/
 
+在线浏览源码（Calcit Viewer）：[calcit-lang/docs-workflow](https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/docs-workflow)（基于本模板创建项目后，请将链接中的 `?repo=<owner>/<repo>` 替换为你的仓库）
+
 ## 使用者需要注意
 
 **0.1.10** 使用 Calcit / `@calcit/procs` 0.63.0。使用 Node.js 24 和 Yarn 4.18.0 重新安装完整依赖图并生成 JS，保留 Caps strict。`docs-workflow.main` 移除 `add-watch!` / `remove-watch!`，改为在 `dispatch!`、`on-control!` 与 `reload!` 更新 `*reel` 后显式调用 `render-app!`；文档导航和页面状态合同保持。

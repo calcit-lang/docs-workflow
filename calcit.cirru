@@ -3,8 +3,8 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |docs-workflow
   :entries $ {} $ :default
-    {} (:init-fn 'docs-workflow.main/main!) (:mode :js) (:reload-fn 'docs-workflow.main/reload!) (:target :browser)
-      :modules $ [] |respo.calcit/ |respo-ui.calcit/ |respo-markdown.calcit/ |reel.calcit/ |respo-router.calcit/ |alerts.calcit/ |js-ffi/
+    {} (:init-fn 'docs-workflow.main/main!) (:reload-fn 'docs-workflow.main/reload!) (:target :browser)
+      :modules $ []
       :type-slots $ {} $ :dispatch-op 'docs-workflow.schema/Op
   :files $ {}
     'docs-workflow.comp.container $ %{} 'FileEntry
@@ -539,6 +539,7 @@
                     fn-type $ Fn respo.schema/RespoEvent
                       Fn docs-workflow.schema/Op (-> Unit) (:features :io :state)
                       -> Unit
+                      :features :io :state
                     let
                         key $ contract/expect-string |keyboard.key $ :key e
                         meta? $ contract/expect-bool |keyboard.meta $ :meta? e
