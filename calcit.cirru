@@ -838,7 +838,6 @@
             quasiquote $ include-text $ ~ (str |docs/ filename)
           :schema $ quote $ Macro Syntax
             -> $ Expr String
-            :capabilities :fs-read
         'store $ %{} 'CodeEntry
           :code $ quote $ def store
             Store :states $ {}
