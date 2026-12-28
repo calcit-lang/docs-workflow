@@ -423,9 +423,12 @@
           :code $ quote $ defn render-container (reel docs on-control! doc-links)
             let
                 store $ :store reel
-                states $ :states store
+                raw-states $ :states store
+                states $ bind-states-op raw-states $ fn (modal-cursor modal-state)
+                  fn-type $ Fn (List respo.schema/CoordKey) (Map respo.schema/CoordKey respo-alerts.schema/StateValue) (-> docs-workflow.schema/Op)
+                  docs-workflow.schema/Op :states modal-cursor $ decode-map-as modal-state $ Map respo.schema/CoordKey docs-workflow.schema/StateValue
                 cursor $ decode-map-as
-                  match (get states :cursor)
+                  match (get raw-states :cursor)
                     (:some value)
                       match value
                         (Bool b)
@@ -433,7 +436,7 @@
                         _ value
                     (:none) ([])
                   List respo.schema/CoordKey
-                state $ match (get states :data)
+                state $ match (get raw-states :data)
                   (:some value)
                     match value
                       (docs-workflow.schema/State navigation) navigation
@@ -443,7 +446,7 @@
                     docs-workflow.schema/State :selected ([] :guide) :history $ []
                 selected $ :selected state
                 history $ :history state
-                quick-modal $ use-modal-with (>> states :quick)
+                quick-modal $ use-modal (>> states :quick)
                   {} (:title "|Quick jump")
                     :card-style $ {} (:max-width |18vw) (:height |90vh) (:max-height |90vh) (:margin-left |0px)
                     :backdrop-style $ {} $ :background-color
@@ -458,9 +461,6 @@
                               -> Unit
                             d! $ docs-workflow.schema/Op :navigate cursor $ next-path state path
                             , &unit
-                  fn (modal-cursor modal-state)
-                    fn-type $ Fn (List respo.schema/CoordKey) (Map respo.schema/CoordKey respo-alerts.schema/StateValue) (-> docs-workflow.schema/Op)
-                    docs-workflow.schema/Op :states modal-cursor $ decode-map-as modal-state $ Map respo.schema/CoordKey docs-workflow.schema/StateValue
               div
                 {} $ :class-name $ str-spaced |calcit-tile css/preset css/fullscreen css/global css/row
                 div
@@ -476,9 +476,10 @@
                           :style $ {}
                           :on-click $ fn (e d!)
                             fn-type $ Fn respo.schema/RespoEvent
-                              Fn docs-workflow.schema/Op $ -> Unit
+                              Fn docs-workflow.schema/Op (-> Unit) (:features :io :state)
                               -> Unit
-                            .show quick-modal d!
+                              :features :io :state
+                            .open! quick-modal d!
                         <> "|☰" $ str-spaced css/font-fancy style-jump
                     a $ {} (:href |mdbook.html) (:inner-text |mdbook)
                       :style $ {} (:font-size |12px) (:font-family ui/font-fancy) (:opacity |0.3)
@@ -546,14 +547,10 @@
                         ctrl? $ contract/expect-bool |keyboard.ctrl $ :ctrl? e
                       if
                         and (= |p key) (or meta? ctrl?)
-                        d! $ docs-workflow.schema/Op :states (conj cursor :quick)
-                          {} $ :show? true
-                        if (= |Escape key)
-                          d! $ docs-workflow.schema/Op :states (conj cursor :quick)
-                            {} $ :show? false
-                          , &unit
+                        .open! quick-modal d!
+                        if (= |Escape key) (.close! quick-modal d!) &unit
                     , &unit
-                .render quick-modal
+                .ui quick-modal
                 if dev?
                   Some $ comp-typed-reel (>> states :reel) reel ({}) on-control!
                   , None
@@ -666,11 +663,12 @@
           |remarkable/dist/cjs/linkify.js :refer $ linkify
           |highlight.js :default hljs
           |cirru-color :as color
-          respo-alerts.core :refer $ use-modal-with ModalActions
           respo.css :refer $ defstyle
           respo-ui.css :as css
           respo.comp.global-keydown :refer $ comp-global-keydown
           js-ffi.contract :as contract
+          respo.hooks :refer $ bind-states-op
+          respo-alerts.core :refer $ use-modal
     'docs-workflow.config $ %{} 'FileEntry
       :defs $ {}
         'dev? $ %{} 'CodeEntry

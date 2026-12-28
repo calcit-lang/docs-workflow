@@ -8,6 +8,11 @@ Demo：http://repo.calcit-lang.org/docs-workflow/
 
 ## 使用者需要注意
 
+**0.2.0** 配对 Calcit `>=0.80.1` 与 Caps `0.3.1`，升级至 Respo 0.21.0 多态 Hooks 技术栈（`reel.typed/bind-reel-states`、`respo-alerts.core/use-modal`、`respo.hooks/RespoPlugin` `.ui` 与 `OverlayOps` `.open!` / `.close!`），不再使用 `use-modal-with` 手动透传状态操作回调。公开 `comp-container`、`comp-container-with-links`、`DocNode`、`State`、`Store` 与 `Op` 合同保持兼容。
+
+- Alerts 0.15.0、Reel 0.12.0、Markdown 0.9.30、Router 0.12.42。
+- UI 0.17.0、Respo 0.21.0、JS FFI 0.2.55。
+
 **0.1.10** 使用 Calcit / `@calcit/procs` 0.63.0。使用 Node.js 24 和 Yarn 4.18.0 重新安装完整依赖图并生成 JS，保留 Caps strict。`docs-workflow.main` 移除 `add-watch!` / `remove-watch!`，改为在 `dispatch!`、`on-control!` 与 `reload!` 更新 `*reel` 后显式调用 `render-app!`；文档导航和页面状态合同保持。
 
 - Alerts 0.14.25、Reel 0.11.24、Markdown 0.9.21、Router 0.12.32。
